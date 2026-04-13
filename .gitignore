@@ -28,7 +28,7 @@ Thumbs.db
 docker-compose.override.yml
 
 # 🗄️ Base de dados SQLite
-data/portal.db
+portal.db
 
 # ⚙️ Cache / temporários
 tmp/
