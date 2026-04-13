@@ -1,0 +1,34 @@
+portal-noticias/  
+├── Dockerfile  
+├── docker-compose.yml  
+├── src/  
+│   ├── index.php              # Página inicial (homepage)  
+│   ├── login.php              # Página de login  
+│   ├── register.php           # Página de cadastro de usuários  
+│   ├── logout.php             # Script para logout  
+│   ├── news.php               # Página para visualização de notícia detalhada (ex.: news.php?id=1)  
+│   ├── search.php             # Página de busca e consulta  
+│   ├── archive.php            # Página de arquivo/histórico de notícias  
+│   ├── admin/  
+│   │   ├── dashboard.php      # Painel administrativo principal  
+│   │   ├── publish.php        # Formulário para publicar nova notícia  
+│   │   ├── edit.php           # Formulário para editar notícia (ex.: edit.php?id=1)  
+│   │   ├── delete.php         # Script para excluir notícia  
+│   │   ├── categories.php     # Gerenciamento de categorias  
+│   │   └── users.php          # Gerenciamento de usuários e permissões  
+│   ├── includes/  
+│   │   ├── config.php         # Configurações gerais (ex.: paths, constants)  
+│   │   ├── db.php             # Conexão com SQLite (PDO)  
+│   │   ├── functions.php      # Funções reutilizáveis (ex.: validação, sanitização)  
+│   │   ├── header.php         # Header comum (navbar, logo)  
+│   │   ├── footer.php         # Footer comum (copyright, contatos)  
+│   │   └── auth.php           # Funções de autenticação e sessões  
+│   ├── css/  
+│   │   ├── style.css          # Estilos principais (responsivo)  
+│   │   └── admin.css          # Estilos específicos para admin  
+│   ├── js/  
+│   │   ├── script.js          # JavaScript geral (ex.: validação de forms, AJAX para busca)  
+│   │   └── admin.js           # JS para admin (ex.: editores de texto, confirmações)  
+│   └── images/                # Pasta para uploads de imagens em notícias (se implementado)  
+└── data/  
+    └── portal.db              # Arquivo do banco de dados SQLite

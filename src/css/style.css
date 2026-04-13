@@ -1,0 +1,256 @@
+/* 1. CONFIGURAÇÃO DE ÍCONES (LOCAL) */
+@font-face {
+    font-family: "bootstrap-icons";
+    src: url("../fonts/bootstrap-icons.woff2") format("woff2"),
+         url("../fonts/bootstrap-icons.woff") format("woff");
+}
+
+[class^="bi-"]::before, [class*=" bi-"]::before {
+    display: inline-block;
+    font-family: "bootstrap-icons" !important;
+    font-style: normal;
+    font-weight: normal !important;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    vertical-align: -.125em;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Atalhos Essenciais */
+.bi-house::before { content: "\f425"; }
+.bi-person::before { content: "\f4da"; }
+.bi-archive::before { content: "\f13b"; }
+.bi-megaphone::before { content: "\f45e"; }
+.bi-search::before { content: "\f52a"; }
+.bi-clock::before { content: "\f2ca"; }
+
+/* 2. VARIÁVEIS MODERNAS */
+:root {
+    --primary: #2563eb;          /* Azul Vibrante Moderno */
+    --primary-dark: #1e40af;
+    --accent: #f59e0b;           /* Laranja suave */
+    --bg: #f8fafc;               /* Fundo acinzentado Blue-ish */
+    --surface: #ffffff;
+    --text-main: #0f172a;        /* Quase preto para leitura */
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --radius-lg: 24px;
+    --radius-md: 12px;
+    --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* 3. RESET & BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* 4. HEADER & NAV (ESTILO GLASS) */
+header {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border);
+}
+
+header .nav-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -1px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+nav ul li a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+nav ul li a:hover {
+    color: var(--primary);
+}
+
+/* 5. GRID DE NOTÍCIAS (LAYOUT REVISTA) */
+.noticias-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2.5rem;
+    padding: 2rem 0;
+}
+
+.noticia-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.noticia-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.capa-container {
+    width: 100%;
+    height: 240px;
+    background: #e2e8f0;
+    position: relative;
+    overflow: hidden;
+}
+
+.capa-noticia {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.categoria-tag {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: var(--primary);
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.noticia-conteudo {
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.data-post {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 0.8rem;
+}
+
+.noticia-card h4 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+}
+
+.resumo {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* 6. BOTÕES MODERNOS */
+.btn-ler {
+    margin-top: auto;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-ler:hover {
+    gap: 10px; /* Efeito de seta a fugir */
+}
+
+.btn-load-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2.5rem;
+    background: var(--text-main);
+    color: white;
+    border-radius: 100px;
+    font-weight: 700;
+    text-decoration: none;
+    margin: 3rem auto;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-load-more:hover {
+    background: var(--primary);
+    transform: scale(1.05);
+}
+
+/* 7. ANIMAÇÕES PURAS (AUTO-EXEC) */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.noticia-card {
+    animation: slideUp 0.6s ease-out forwards;
+}
+
+/* 8. FOOTER MINIMALISTA */
+footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 4rem 0;
+    text-align: center;
+    margin-top: 4rem;
+}
+
+footer p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+    header .nav-wrapper { flex-direction: column; gap: 1rem; }
+    .noticias-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 2rem; }
+}

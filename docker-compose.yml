@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: portal-noticias-web
+    ports:
+      - "8080:80"  # Mapeia a porta 80 do container para 8080 no host (pode alterar se necessário)
+    volumes:
+      - ./src:/var/www/html  # Monta o código fonte para desenvolvimento (hot reload)
+      - ./data:/var/www/data  # Monta o diretório para o banco de dados SQLite persistente
+    environment:
+      - APACHE_RUN_USER=www-data
+      - APACHE_RUN_GROUP=www-data
+    restart: "no"

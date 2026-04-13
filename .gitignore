@@ -1,0 +1,53 @@
+# 🔒 Ignorar ficheiros grandes (como vídeos)
+*.mp4
+*.zip
+*.tar
+*.gz
+
+# 📦 Dependências (se vieres a usar composer)
+vendor/
+
+# 🔑 Arquivos de ambiente
+.env
+.env.local
+
+# 🧠 IDEs / Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 🐧 Sistema (Linux)
+*.log
+passosDoProjeto.txt
+log.txt
+.DS_Store
+Thumbs.db
+
+# 🐳 Docker
+docker-compose.override.yml
+
+# 🗄️ Base de dados SQLite
+data/portal.db
+
+# ⚙️ Cache / temporários
+tmp/
+cache/
+
+# 🔥 Node (caso uses futuramente)
+node_modules/
+
+# 📁 Imagens das notícias
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.tiff
+*.ico
+*.webp
+*.svg
+*.mp4
+*.mov
+*.avi
+*.mkv
